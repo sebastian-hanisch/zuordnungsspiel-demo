@@ -441,13 +441,13 @@ st.markdown(
     """
 | Annahme | Was passiert, wenn sie verletzt ist | Wer setzt an |
 |---|---|---|
-| **Jede Ladung fährt mit höchstens einem Lkw, jeder Lkw nimmt höchstens eine Ladung** | Mit mehreren Partnern je Spieler (Bündel) gilt „der Kern ist nie leer“ nicht mehr allgemein; hier nicht untersucht. | `standortspiel-demo` (dort kann der Kern leer sein) |
+| **Jede Ladung fährt mit höchstens einem Lkw, jeder Lkw nimmt höchstens eine Ladung** | Mit mehreren Partnern je Spieler und sich addierenden Paarwerten ist der Kern weiter nicht leer, bei Märkten mit drei Seiten kann er leer sein (nach Núñez/Rafels); beides hier nicht untersucht. | `standortspiel-demo` (ein anderes Spiel, dort kann der Kern leer sein) |
 | **Paarwerte hängen nur am Paar** | Wirken Paare aufeinander (Touren, Kapazitäten), gibt es kein Zuordnungsspiel mehr. | `kern-demo`, `bestandsallianz-demo` |
 | **Nutzen ist übertragbar (Geld)** | Ohne Geldübertragung bleibt die Frage nach stabilen Paarungen mit Vorlieben. | `gale-shapley-demo`, `stabile-mitbewohner-demo` |
 | **Kein Nukleolus** | Eine „gewählte“ Aufteilung im Kern (Nukleolus) zeigt diese Demo nicht. | `kern-demo` |
 | **Zweiseitiger Markt** | Auf allgemeinen Graphen (jeder mit jedem) ist ein stabiles Ergebnis nicht garantiert. | `austauschnetz-demo` |
 | **Ein Paar, ein Wert (kein Netzfluss)** | Teilen sich Spieler Kanten mit Kapazität, entsteht ein Flussspiel. | `flussspiel-demo` |
-| **Separable Werte (Klickrate mal Gebot)** | Dann ist die Käuferecke der VCG-Preis der Positionsauktion (Literatur; in dieser Demo nicht nachgerechnet); diese Demo zeigt allgemeine Paarwerte. | `positionsauktion-demo` |
+| **Separable Werte (Klickrate mal Gebot)** | Dann ist die Käuferecke der VCG-Preis der Positionsauktion (Roughgarden, Vorlesung 2; in dieser Demo nicht nachgerechnet); diese Demo zeigt allgemeine Paarwerte. | `positionsauktion-demo` |
 """
 )
 
@@ -476,16 +476,6 @@ with st.expander("📐 Mathematische Formulierung"):
     # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
-**Lesehilfe.** Gegeben ist ein Markt aus a Ladungen und b Lkw mit Paarwerten; gesucht sind stabile Aufteilungen des Gesamtwerts (der Kern) und der Shapley-Wert.
-
-| Symbol | Bedeutung |
-|---|---|
-| $L$, $T$ | Menge der Ladungen ($\lvert L\rvert = a$) und der Lkw ($\lvert T\rvert = b$); $N = L \cup T$, $n = a + b$ |
-| $w_{ij} \ge 0$ | Paarwert von Ladung $i$ und Lkw $j$ |
-| $v(S)$ | Wert der Koalition $S \subseteq N$ |
-| $u_i$, $y_j$ | Auszahlung der Ladung $i$ (Überschuss) und des Lkw $j$ (Preis) |
-| $\varphi_i$ | Shapley-Wert des Spielers $i$ |
-
 **Wert einer Koalition** (bestes Matching in $S$, $x_{ij}$ gleich 1, wenn $i$ und $j$ gepaart sind):
         """
     )
@@ -501,9 +491,9 @@ with st.expander("📐 Mathematische Formulierung"):
         "**Preise:** Ein Kernpunkt ist ein Preissystem, in dem jede Ladung ihren besten Lkw nimmt:"
     )
     st.markdown(r"$$u_i=\max\Bigl(0,\ \max_{j\in T}\,(w_{ij}-y_j)\Bigr)$$")
-    st.markdown("**Maximum im Kern** (gemessen, siehe README; die Quellen nennen es als Satz, hier nicht daraus belegt):")
+    st.markdown("**Maximum im Kern** (Satz von Demange 1982 und Leonard 1983, zitiert nach Núñez/Rafels; hier auch gemessen, siehe README):")
     st.markdown(r"$$\max_{x\in\text{Kern}} x_i = v(N)-v(N\setminus\{i\})$$")
-    st.markdown("**Verband:** Zu zwei Kernpunkten $(u,y)$ und $(u',y')$ gehören Join und Meet; beide liegen im Kern (gemessen):")
+    st.markdown("**Verband:** Zu zwei Kernpunkten $(u,y)$ und $(u',y')$ gehören Join und Meet; beide liegen im Kern (nach Shapley und Shubik, zitiert nach Núñez/Rafels; hier auch gemessen):")
     st.markdown(r"$$\text{Join}=\bigl(\max(u,u'),\ \min(y,y')\bigr)$$")
     st.markdown(r"$$\text{Meet}=\bigl(\min(u,u'),\ \max(y,y')\bigr)$$")
     st.markdown("**Shapley-Wert** (Mittel der Beiträge über alle Reihenfolgen):")

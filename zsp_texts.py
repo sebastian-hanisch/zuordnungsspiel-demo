@@ -43,7 +43,7 @@ ASSUMPTIONS_MARKDOWN = """\
 - Paarwerte sind auf Hundertstel gerundet; Pareto-Werte sind bei 300 € gekappt (das betrifft nur rund 0,6 % der Paare), und die Potenz dort kann auf anderen Plattformen in der letzten Stelle abweichen. Die Tests prüfen für diese Verteilung Bänder.
 - Die Dimension des Kerns wird per Linearprogramm bestimmt (Toleranz 1e-7); die Ecken des Kerns dagegen exakt ganzzahlig.
 - Die Zählungen der Experimente sind Mittel über vier Zufalls-Seeds mit den genannten Instanzzahlen; kleine Zellen schwanken (die Std über die Seeds steht dabei).
-- Die Literaturangaben sind über Bibliographien bestätigt, Volltexte nicht gelesen; Aussagen der App stützen sich zuerst auf die Messung, nicht auf die Quelle.
+- Aussagen aus der Literatur sind nach den unter „Literatur“ gelesenen Unterlagen wiedergegeben; die dort nur zitierten Originalarbeiten sind nicht selbst gelesen.
 """
 
 GLOSSARY_MARKDOWN = """\
@@ -59,10 +59,9 @@ GLOSSARY_MARKDOWN = """\
 | **Käuferecke / Verkäuferecke** | Die beiden äußersten Punkte des Kerns: Die Ladungen bekommen jeweils ihr Maximum (Käuferecke) oder die Lkw (Verkäuferecke). Das Maximum eines Spielers ist sein Beitrag zur großen Koalition. |
 """
 
-LITERATUR_HEAD = "**Literatur** (Autoren, Jahr, Zeitschrift und Seiten über Bibliographien bestätigt; Volltexte nicht gelesen, nur Abstracts und Zusammenfassungen)"
+LITERATUR_HEAD = "**Literatur** (gelesen: die Übersicht von Núñez und Rafels in der angenommenen Manuskriptfassung und das Vorlesungsskript von Roughgarden)"
 LITERATUR = [
-    "- Shapley, L. S., Shubik, M. (1971 oder 1972, Bibliographien nennen beides): The Assignment Game I: The Core. International Journal of Game Theory 1, 111–130.",
-    "- Demange, G., Gale, D., Sotomayor, M. (1986): Multi-Item Auctions. Journal of Political Economy 94(4), 863–872 (Abstract gelesen: zwei dynamische Auktionen, die erste endet auf dem für die Bieter besten Preisgleichgewicht).",
-    "- Leonard, H. B. (1983): Elicitation of Honest Preferences for the Assignment of Individuals to Positions. Journal of Political Economy 91(3), 461–479 (Abstract gelesen; ob die Käuferecke dieser Preise gleich dem Beitrag zur großen Koalition ist, wurde hier nur gemessen, nicht aus der Quelle belegt).",
-    "- Núñez, M., Rafels, C. (2003): The Assignment Game: The τ-Value. International Journal of Game Theory 31, 411–422 (nach Suchauszug: der τ-Wert ist der Mittelpunkt der beiden Ecken des Kerns; Volltext nicht gelesen; Jahr 2003 nach dem Springer-Eintrag).",
+    "- M. Núñez, C. Rafels (2015): A survey on assignment markets. Journal of Dynamics and Games 2, 227–256 ([Repositorium der Universität Barcelona](https://hdl.handle.net/2445/106686)). Daraus: Kern als Duallösungen, Verband, beide Ecken, Maximum je Spieler, Auktion und Shapley-Wert.",
+    "- T. Roughgarden (2014): CS364B, Lecture #2: Unit-Demand Bidders and Walrasian Equilibria ([Skript](https://theory.stanford.edu/~tim/w14/l/l22.pdf)). Daraus: niedrigste Marktpreise und VCG-Preise.",
+    "- Nach der Übersicht zitiert: Shapley, L. S., Shubik, M. (1972): The Assignment Game I: The Core. International Journal of Game Theory 1, 111–130. Demange, G. (1982): Strategyproofness in the Assignment Market Game (Manuskript). Leonard, H. B. (1983): Elicitation of Honest Preferences for the Assignment of Individuals to Positions. Journal of Political Economy 91, 461–479. Demange, G., Gale, D., Sotomayor, M. (1986): Multi-Item Auctions. Journal of Political Economy 94, 863–872.",
 ]
